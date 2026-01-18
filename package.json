@@ -1,0 +1,16 @@
+{
+  "name": "cheflens",
+  "version": "1.0.0",
+  "description": "ChefLens – AI Recipe Generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,234 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: black;
+    color: white;
+}
+
+/* TOP BAR */
+.topbar {
+    background: #111;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu-btn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* SIDE NAV */
+.side-nav {
+    position: fixed;
+    top: 0;
+    right: -300px; /* fully hidden */
+    width: 260px;
+    height: 100%;
+    background: #111;
+    padding: 20px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-nav a {
+    display: block;
+    margin: 15px 0;
+    cursor: pointer;
+}
+
+.close-nav {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    height: 70vh;
+    background: url('image.jpg') center/cover no-repeat ;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.hero-overlay {
+    padding: 40px;
+    margin-left: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero-overlay h1 {
+    margin: 0 0 20px 0;
+    color: white;
+}
+
+/* SEARCH SIDE BY SIDE */
+.search-container {
+    display: flex;
+    gap: 10px;
+}
+
+.search-container input {
+    padding: 10px;
+    width: 220px;
+    background: white;
+    color: black;
+    border: 1px solid #ccc;
+}
+
+.search-container button {
+    padding: 10px 15px;
+    background: orange;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+/* RECIPES GRID */
+.recipes {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: 8px;
+}
+
+/* RECIPE CARD */
+.recipe-card {
+    background: #111;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.recipe-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.recipe-card h4 {
+    margin: 8px 0 5px 0;
+    font-size: 14px;
+}
+
+.recipe-card button {
+    padding: 5px 10px;
+    margin-bottom: 5px;
+    background: orange;
+    border: none;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    overflow-y: auto;
+}
+
+/* POPUP CARD */
+.popup-card {
+    background: white;
+    color: black;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 15px;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* CLOSE BUTTON */
+/* CLOSE BUTTON */
+.popup-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: black;              /* make cross black */
+    background: white;          /* optional: white background */
+    padding: 2px 6px;           /* some padding around cross */
+    border-radius: 50%;         /* circular background */
+    box-shadow: 0 0 3px rgba(0,0,0,0.3); /* subtle shadow */
+    z-index: 1001;
+}
+
+
+/* POPUP IMAGE */
+.popup-img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* DETAILS VERTICAL */
+.details-vertical h3 {
+    margin-bottom: 5px;
+}
+
+.details-vertical ul {
+    margin: 0 0 10px 15px;
+    list-style: disc;
+}
+
+/* YOUTUBE & FAVORITE BUTTONS */
+.yt-btn {
+    display: inline-block;
+    margin-top: 10px;
+    background: red;
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.fav-btn {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .hero-overlay {
+        margin-left: 20px;
+        padding: 20px;
+        width: 90%;
+    }
+    .recipes {
+        grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+    }
+    .search-container {
+        flex-direction: column;
+        width: 100%;
+    }
+    .search-container input {
+        width: 100%;
+    }
+}
+.loader {
+    color: orange;
+    font-size: 18px;
+    text-align: center;
+    padding: 20px;
+}
