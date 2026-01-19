@@ -73,22 +73,78 @@ function loadRecipes() {
 }
 
 /* ================= CATEGORY ================= */
-function loadCategory(cat) {
-    recipesDiv.innerHTML = "";
+function shuffleArray(arr) {
+    return arr.sort(() => Math.random() - 0.5);
+}
 
-    fetch("https://www.themealdb.com/api/json/v1/1/filter.php?a=Indian")
-        .then(r => r.json())
-        .then(d => {
-            if (!d.meals) {
-                recipesDiv.innerHTML = "<p>No Indian recipes found.</p>";
+function loadCategory(category) {
+    recipesDiv.innerHTML = "";
+    showLoader();
+
+    // REAL categories
+    if (category === "Breakfast" || category === "Dessert") {
+        fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`)
+            .then(r => r.json())
+            .then(d => {
+                hideLoader();
+
+                if (!d.meals) {
+                    recipesDiv.innerHTML = `<p>No ${category} recipes found.</p>`;
+                    return;
+                }
+
+                d.meals.forEach(m => fetchRecipeDetails(m.idMeal, true));
+            })
+            .catch(err => {
+                hideLoader();
+                recipesDiv.innerHTML = "<p>Error loading recipes.</p>";
+                console.error(err);
+            });
+    }
+
+    // Lunch & Dinner = same recipes, different order
+    else if (category === "Lunch" || category === "Dinner") {
+
+        Promise.all([
+            fetch("https://www.themealdb.com/api/json/v1/1/search.php?s=").then(r => r.json()),
+            fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Breakfast").then(r => r.json()),
+            fetch("https://www.themealdb.com/api/json/v1/1/filter.php?c=Dessert").then(r => r.json())
+        ])
+        .then(([allMeals, breakfast, dessert]) => {
+            hideLoader();
+
+            if (!allMeals.meals) {
+                recipesDiv.innerHTML = "<p>No recipes found.</p>";
                 return;
             }
 
-            d.meals.forEach(m => fetchRecipeDetails(m.idMeal, true)); // show all Indian meals
+            const excludeIds = new Set([
+                ...(breakfast.meals || []).map(m => m.idMeal),
+                ...(dessert.meals || []).map(m => m.idMeal)
+            ]);
+
+            let filteredMeals = allMeals.meals.filter(
+                meal => !excludeIds.has(meal.idMeal)
+            );
+
+            // Different order for Lunch vs Dinner
+            filteredMeals =
+                category === "Lunch"
+                    ? shuffleArray([...filteredMeals])
+                    : shuffleArray([...filteredMeals]).reverse();
+
+            filteredMeals.forEach(meal => showCard(meal, true));
+        })
+        .catch(err => {
+            hideLoader();
+            recipesDiv.innerHTML = "<p>Error loading recipes.</p>";
+            console.error(err);
         });
+    }
 
     toggleMenu();
 }
+
 
 /* ================= FAVORITES ================= */
 function loadFavorites() {
